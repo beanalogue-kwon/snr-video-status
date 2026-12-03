@@ -10,7 +10,7 @@
   :root{
     --ink:#182C2E; --ink-soft:#3C5354; --line:#E3E0D7; --ivory:#F4F3EE; --card:#FFFFFF;
     --shorts:#2E7D6B; --rt:#B5651D; --skom:#7A5AA6; --bb:#C0463C; --other:#6B7280;
-    --muted:#8A918F; --ok:#2E7D6B; --warn:#B5651D;
+    --muted:#8A918F; --ok:#2E7D6B; --warn:#B5651D; --bad:#C0463C;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   html,body{margin:0; padding:0}
@@ -25,11 +25,15 @@
   .logo{width:38px; height:38px; border-radius:11px; background:var(--ink); color:#fff; display:flex; align-items:center; justify-content:center; font-size:19px; flex:0 0 auto}
   h1{font-size:19px; line-height:1.25; margin:0; letter-spacing:-0.3px}
   .sub{font-size:12.5px; color:var(--muted); margin-top:3px}
+  .topbtns{display:flex; align-items:center; gap:6px}
   .refresh{display:flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--card); color:var(--ink-soft);
     border-radius:10px; padding:8px 11px; font-size:12.5px; cursor:pointer; white-space:nowrap}
   .refresh:active{transform:scale(.97)}
   .refresh .dot{width:6px; height:6px; border-radius:50%; background:var(--ok)}
   .refresh.busy .dot{background:var(--warn); animation:pulse 1s infinite}
+  .iconbtn{border:1px solid var(--line); background:var(--card); color:var(--ink-soft); border-radius:10px;
+    width:36px; height:36px; display:flex; align-items:center; justify-content:center; font-size:15px; cursor:pointer}
+  .iconbtn:active{transform:scale(.95)}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 
   .summary{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px}
@@ -91,6 +95,50 @@
   .banner code{font-size:12px; background:rgba(0,0,0,.05); padding:1px 5px; border-radius:5px}
   .hidden{display:none !important}
   footer{margin-top:26px; text-align:center; font-size:11px; color:#B3B8B5}
+
+  /* ---------- 잠금 화면 ---------- */
+  #lockScreen{position:fixed; inset:0; background:var(--ivory); display:flex; align-items:center; justify-content:center; z-index:20; padding:24px 18px}
+  .lock-card{width:100%; max-width:330px; text-align:center}
+  .lock-logo{width:54px; height:54px; border-radius:16px; background:var(--ink); color:#fff; display:flex; align-items:center;
+    justify-content:center; font-size:24px; margin:0 auto 14px}
+  .lock-card h1{font-size:18px; letter-spacing:-.3px}
+  .lock-sub{font-size:13px; color:var(--muted); margin:6px 0 22px; min-height:19px}
+  .dots{display:flex; justify-content:center; gap:14px; margin-bottom:8px}
+  .dots i{width:15px; height:15px; border-radius:50%; border:1.5px solid #C9CFCB; background:transparent; transition:all .12s ease}
+  .dots i.on{background:var(--ink); border-color:var(--ink); transform:scale(1.06)}
+  .dots.err i{background:#EBD2CF; border-color:var(--bad)}
+  .dots.shake{animation:shake .35s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  .lock-msg{font-size:12.5px; min-height:18px; color:var(--bad); margin:2px 0 18px}
+  .lock-msg.calm{color:var(--muted)}
+  .keypad{display:grid; grid-template-columns:repeat(3,1fr); gap:9px}
+  .key{border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:14px; padding:15px 0;
+    font-size:19px; font-weight:600; cursor:pointer; font-variant-numeric:tabular-nums}
+  .key:active{background:#EDEAE1; transform:scale(.98)}
+  .key.small{font-size:14px; font-weight:600; color:var(--ink-soft)}
+  .key.go{background:var(--ink); border-color:var(--ink); color:#fff; font-size:15px}
+  .key:disabled{opacity:.45}
+  .lock-foot{font-size:11px; color:#B3B8B5; margin-top:22px; line-height:1.6}
+
+  /* ---------- 설정 시트 ---------- */
+  #settings{position:fixed; inset:0; background:rgba(24,44,46,.42); z-index:30; display:flex; align-items:flex-end; justify-content:center}
+  #settings .sheet{background:var(--ivory); width:100%; max-width:480px; border-radius:20px 20px 0 0; padding:20px 18px 26px;
+    box-shadow:0 -8px 30px rgba(0,0,0,.12)}
+  .sheet h3{font-size:15.5px; margin:0 0 4px}
+  .sheet p.hintline{font-size:12.5px; color:var(--muted); margin:0 0 16px}
+  .field{margin-bottom:11px}
+  .field label{display:block; font-size:12px; color:var(--ink-soft); margin-bottom:5px; font-weight:600}
+  .field input{width:100%; border:1px solid var(--line); background:var(--card); border-radius:11px; padding:12px 13px;
+    font-size:17px; letter-spacing:6px; text-align:center; font-variant-numeric:tabular-nums; color:var(--ink)}
+  .field input:focus{outline:2px solid #B9D3CB; border-color:#9FC0B6}
+  .sheet-msg{font-size:12.5px; min-height:18px; margin:2px 0 10px; color:var(--bad)}
+  .sheet-btns{display:flex; gap:8px}
+  .btn{flex:1; border-radius:12px; padding:13px 14px; font-size:14px; font-weight:650; cursor:pointer; border:1px solid var(--line); background:var(--card); color:var(--ink-soft)}
+  .btn.primary{background:var(--ink); border-color:var(--ink); color:#fff}
+  .btn:active{transform:scale(.985)}
+  .sheet .row-tools{display:flex; justify-content:space-between; align-items:center; margin-top:14px; gap:10px}
+  .sheet .row-tools .btn{flex:0 0 auto; padding:10px 13px; font-size:13px}
+
   @media (max-width:420px){
     .wrap{padding:16px 13px 40px}
     h1{font-size:17.5px}
@@ -100,11 +148,40 @@
     .links{flex-direction:column; gap:4px}
     .lnk{font-size:11px; padding:5px 8px; text-align:center}
     .badge{font-size:10.5px; padding:2px 6px}
+    .refresh span#refreshLabel{display:none}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+
+<!-- ===== 잠금 화면 (인증 전: 데이터·링크는 DOM 에도 만들지 않습니다) ===== -->
+<div id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-logo">🔒</div>
+    <h1>S&R Lab 영상 제작 현황</h1>
+    <p class="lock-sub" id="lockSub">4자리 PIN을 입력하세요</p>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <p class="lock-msg calm" id="lockMsg"></p>
+    <div class="keypad" id="keypad">
+      <button class="key" data-k="1">1</button>
+      <button class="key" data-k="2">2</button>
+      <button class="key" data-k="3">3</button>
+      <button class="key" data-k="4">4</button>
+      <button class="key" data-k="5">5</button>
+      <button class="key" data-k="6">6</button>
+      <button class="key" data-k="7">7</button>
+      <button class="key" data-k="8">8</button>
+      <button class="key" data-k="9">9</button>
+      <button class="key small" data-k="del">⌫</button>
+      <button class="key" data-k="0">0</button>
+      <button class="key go" data-k="ok">확인</button>
+    </div>
+    <p class="lock-foot">S&amp;R Lab · @deuonp</p>
+  </div>
+</div>
+
+<!-- ===== 대시보드 (인증 후 표시) ===== -->
+<div class="wrap hidden" id="app">
   <header>
     <div class="brand">
       <div class="logo">🎬</div>
@@ -113,7 +190,10 @@
         <div class="sub" id="updated">불러오는 중…</div>
       </div>
     </div>
-    <button class="refresh" id="refreshBtn" title="지금 새로고침"><span class="dot"></span><span id="refreshLabel">30초 자동</span></button>
+    <div class="topbtns">
+      <button class="refresh" id="refreshBtn" title="지금 새로고침"><span class="dot"></span><span id="refreshLabel">30초 자동</span></button>
+      <button class="iconbtn" id="settingsBtn" title="PIN 설정">⚙</button>
+    </div>
   </header>
 
   <div class="banner hidden" id="setupBanner">
@@ -138,10 +218,31 @@
   <footer>S&amp;R Lab · @deuonp</footer>
 </div>
 
+<!-- ===== PIN 설정 시트 (인증 후에만 열립니다) ===== -->
+<div id="settings" class="hidden">
+  <div class="sheet">
+    <h3>PIN 설정</h3>
+    <p class="hintline">숫자 4자리입니다. PIN은 서버(Apps Script)에 해시로만 저장됩니다.</p>
+    <div class="field"><label for="curPin">현재 PIN</label><input id="curPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
+    <div class="field"><label for="newPin">새 PIN</label><input id="newPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
+    <div class="field"><label for="newPin2">새 PIN 확인</label><input id="newPin2" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"></div>
+    <p class="sheet-msg" id="sheetMsg"></p>
+    <div class="sheet-btns">
+      <button class="btn" id="closeSettings">닫기</button>
+      <button class="btn primary" id="savePin">PIN 변경</button>
+    </div>
+    <div class="row-tools">
+      <span style="font-size:12px;color:var(--muted)">이 기기에서 잠그기</span>
+      <button class="btn" id="lockNow">🔒 잠금</button>
+    </div>
+  </div>
+</div>
+
 <script>
 /* ▼▼ Apps Script 웹앱 URL (SNR_Video_Status_API) ▼▼ */
 const API_URL = "https://script.google.com/macros/s/AKfycbzwI3EkeHx2-KVR81c9M7XHvlxxxZFQIRj0npxWmzHO5oDotBPXYaydAD16u9e5Pz5i/exec";
 
+const TOKEN_KEY = "snr_vs_token";
 const TYPE_LABEL = {shorts:"논문 쇼츠", researchtube:"리서치튜브", skom:"SKOM", breedbeam:"브리드빔", other:"기타"};
 const TYPE_ORDER = ["all","shorts","researchtube","skom","breedbeam"];
 const TABS = {all:"전체", shorts:"논문 쇼츠", researchtube:"리서치튜브", skom:"SKOM", breedbeam:"브리드빔"};
@@ -150,7 +251,8 @@ const STEPS = ["대본","렌더","미니PC 더빙","믹싱","업로드","완료"
 let DATA = {jobs:[], completed:[], summary:{}};
 let FILTER = "all";
 let TIMER = null;
-let busymark = 0;
+let TOKEN = "";
+try { TOKEN = localStorage.getItem(TOKEN_KEY) || ""; } catch(e) { TOKEN = ""; }
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -174,7 +276,7 @@ function dur(sec){
   return h + "시간 " + (m%60) + "분";
 }
 
-/* ---------- API ---------- */
+/* ---------- API (JSONP) ---------- */
 function jsonp(url){
   return new Promise((resolve, reject) => {
     const cb = "snrCb_" + Date.now() + "_" + Math.floor(Math.random()*1e5);
@@ -189,30 +291,161 @@ function jsonp(url){
   });
 }
 
+function api(params){
+  const qs = Object.keys(params).map(k => k + "=" + encodeURIComponent(params[k])).join("&");
+  return jsonp(API_URL + "?" + qs);
+}
+
+/* ---------- 잠금 / 인증 ---------- */
+let PIN_MODE = "unlock";     // unlock | setup | setup2
+let PIN_BUF = "";
+let FIRST_PIN = "";
+let PIN_BUSY = false;
+
+function setLockMode(mode){
+  PIN_MODE = mode; PIN_BUF = "";
+  if (mode === "setup") FIRST_PIN = "";
+  drawDots(); setMsg("", false);
+  $("#lockSub").textContent = mode === "setup" ? "처음 한 번, 사용할 4자리 PIN을 정해 주세요"
+    : mode === "setup2" ? "확인을 위해 한 번 더 입력해 주세요"
+    : "4자리 PIN을 입력하세요";
+}
+
+function setMsg(text, bad){
+  const el = $("#lockMsg");
+  el.textContent = text || "";
+  el.className = "lock-msg" + (bad ? "" : " calm");
+}
+
+function drawDots(){
+  const dots = $("#dots").querySelectorAll("i");
+  dots.forEach((d, i) => d.classList.toggle("on", i < PIN_BUF.length));
+}
+
+function flashErr(text){
+  const dots = $("#dots");
+  dots.classList.add("err","shake");
+  setMsg(text, true);
+  setTimeout(() => { dots.classList.remove("err","shake"); PIN_BUF = ""; drawDots(); }, 450);
+}
+
+function pressKey(k){
+  if (PIN_BUSY) return;
+  if (k === "del"){ PIN_BUF = PIN_BUF.slice(0, -1); drawDots(); return; }
+  if (k === "ok"){ if (PIN_BUF.length === 4) submitPin(); return; }
+  if (PIN_BUF.length >= 4) return;
+  PIN_BUF += k;
+  drawDots();
+  if (PIN_BUF.length === 4) setTimeout(submitPin, 120);
+}
+
+async function submitPin(){
+  if (PIN_BUSY || PIN_BUF.length !== 4) return;
+  const pin = PIN_BUF;
+  PIN_BUSY = true;
+  setButtons(false);
+  try {
+    if (PIN_MODE === "setup"){
+      setLockMode("setup2");
+      FIRST_PIN = pin;
+      PIN_BUSY = false; setButtons(true);
+      return;
+    }
+    if (PIN_MODE === "setup2"){
+      if (pin !== FIRST_PIN){ flashErr("두 번의 PIN이 다릅니다. 처음부터 다시 입력해 주세요."); setLockMode("setup"); PIN_BUSY = false; setButtons(true); return; }      const r = await api({action:"setup", pin:pin});
+      if (r && r.ok && r.token){ saveToken(r.token); await enterApp(); return; }
+      flashErr(r && r.error === "already_set" ? "이미 PIN이 설정되어 있습니다. PIN으로 잠금을 해제해 주세요." : "PIN 등록에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+      if (r && r.error === "already_set") setLockMode("unlock");
+      PIN_BUSY = false; setButtons(true); return;
+    }
+    const r = await api({action:"verify", pin:pin});
+    if (r && r.ok && r.token){ saveToken(r.token); setMsg("", false); await enterApp(); return; }
+    if (r && r.error === "cooldown"){
+      const sec = Number(r.retry_in || 60);
+      flashErr("입력이 " + Math.ceil(sec/60) + "분 잠겼습니다. 잠시 뒤 다시 시도해 주세요.");
+    } else if (r && r.error === "not_set"){
+      flashErr("아직 PIN이 설정되지 않았습니다.");
+      setLockMode("setup");
+    } else {
+      const left = r && r.tries_left != null ? " (" + r.tries_left + "회 남음)" : "";
+      flashErr("PIN이 맞지 않습니다" + left);
+    }
+  } catch(e){
+    flashErr("서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+  } finally {
+    PIN_BUSY = false; setButtons(true);
+  }
+}
+
+function setButtons(on){
+  $("#keypad").querySelectorAll("button").forEach(b => b.disabled = !on);
+}
+
+function saveToken(t){
+  TOKEN = t;
+  try { localStorage.setItem(TOKEN_KEY, t); } catch(e) {}
+}
+function clearToken(){
+  TOKEN = "";
+  try { localStorage.removeItem(TOKEN_KEY); } catch(e) {}
+}
+
+function showLock(mode){
+  clearTimeout(TIMER);
+  DATA = {jobs:[], completed:[], summary:{}};
+  $("#app").classList.add("hidden");
+  $("#lockScreen").classList.remove("hidden");
+  setLockMode(mode || "unlock");
+}
+
+async function enterApp(){
+  $("#lockScreen").classList.add("hidden");
+  $("#app").classList.remove("hidden");
+  render();
+  await load(true);
+}
+
+$("#keypad").addEventListener("click", e => {
+  const b = e.target.closest("button[data-k]");
+  if (b) pressKey(b.dataset.k);
+});
+document.addEventListener("keydown", e => {
+  if ($("#lockScreen").classList.contains("hidden")) return;
+  if (e.key >= "0" && e.key <= "9") pressKey(e.key);
+  else if (e.key === "Backspace") pressKey("del");
+  else if (e.key === "Enter") pressKey("ok");
+});
+
+/* ---------- 데이터 ---------- */
 async function load(force){
-  if (!API_URL){ $("#setupBanner").classList.remove("hidden"); render(); return; }
+  if (!API_URL){ $("#setupBanner").classList.remove("hidden"); return; }
+  if (!TOKEN){ showLock("unlock"); return; }
   const btn = $("#refreshBtn"); btn.classList.add("busy");
   try{
-    let data = null;
-    try { data = await jsonp(API_URL + (force ? "?refresh=1" : "")); }
-    catch(e){ data = await fetch(API_URL + (force ? (API_URL.includes("?")?"&":"?")+"refresh=1" : ""), {cache:"no-store"}).then(r => r.json()); }
-    if (!data || data.ok === false) throw new Error((data && data.error) || "API 오류");
+    const data = await api({action:"status", token:TOKEN, refresh: force ? "1" : "0"});
+    if (!data) throw new Error("API 오류");
+    if (data.ok === false){
+      if (data.error === "locked"){ clearToken(); showLock("unlock"); setMsg("다시 로그인해 주세요.", false); return; }
+      throw new Error(data.error || "API 오류");
+    }
     DATA = data;
-    render();
+    renderData();
     $("#updated").textContent = "업데이트 " + timeStr(data.generated_at) + " · 30초마다 자동";
     document.body.dataset.state = "ok";
   }catch(err){
     $("#updated").textContent = "연결 확인 중… " + (err && err.message ? err.message : "");
     document.body.dataset.state = "error";
-    if (!DATA.jobs.length && !DATA.completed.length) render();
   }finally{
     btn.classList.remove("busy");
+    clearTimeout(TIMER);
     TIMER = setTimeout(() => load(false), 30000);
   }
 }
 
 /* ---------- Render ---------- */
-function render(){
+function render(){ /* 인증 전에는 아무 데이터도 그리지 않습니다 */ }
+
+function renderData(){
   const all = [].concat(DATA.jobs || [], DATA.completed || []);
   const counts = {all: all.length};
   ["shorts","researchtube","skom","breedbeam"].forEach(t => counts[t] = all.filter(x => x.type === t).length);
@@ -220,7 +453,7 @@ function render(){
   $("#tabs").innerHTML = TYPE_ORDER.map(t =>
     `<button class="tab" role="tab" data-t="${t}" aria-selected="${FILTER===t}">${TABS[t]}<span class="n">${counts[t]||0}</span></button>`
   ).join("");
-  $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { FILTER = b.dataset.t; render(); });
+  $("#tabs").querySelectorAll(".tab").forEach(b => b.onclick = () => { FILTER = b.dataset.t; renderData(); });
 
   const s = DATA.summary || {};
   $("#sRunning").textContent = s.running ?? "–";
@@ -284,13 +517,73 @@ function doneHTML(x){
   </li>`;
 }
 
+/* ---------- 설정 시트 ---------- */
+function openSettings(){
+  $("#sheetMsg").textContent = "";
+  ["curPin","newPin","newPin2"].forEach(id => $("#"+id).value = "");
+  $("#settings").classList.remove("hidden");
+  setTimeout(() => $("#curPin").focus(), 50);
+}
+function closeSettings(){ $("#settings").classList.add("hidden"); }
+
+$("#settingsBtn").onclick = openSettings;
+$("#closeSettings").onclick = closeSettings;
+$("#settings").addEventListener("click", e => { if (e.target.id === "settings") closeSettings(); });
+$("#lockNow").onclick = () => {
+  closeSettings(); clearToken(); showLock("unlock");
+  $("#lockSub").textContent = "4자리 PIN을 입력하세요";
+};
+$("#savePin").onclick = async () => {
+  const cur = $("#curPin").value.trim(), n1 = $("#newPin").value.trim(), n2 = $("#newPin2").value.trim();
+  if (!/^\d{4}$/.test(cur) || !/^\d{4}$/.test(n1) || !/^\d{4}$/.test(n2)){
+    $("#sheetMsg").textContent = "각 칸에 숫자 4자리를 입력해 주세요."; return;
+  }
+  if (n1 !== n2){ $("#sheetMsg").textContent = "새 PIN 두 칸이 서로 다릅니다."; return; }
+  const btn = $("#savePin"); btn.disabled = true;
+  try{
+    const r = await api({action:"change", token:TOKEN, pin:cur, newpin:n1});
+    if (r && r.ok){
+      if (r.token) saveToken(r.token);
+      closeSettings();
+      $("#updated").textContent = "PIN이 변경되었습니다 · " + timeStr(new Date().toISOString());
+    } else if (r && r.error === "locked"){
+      closeSettings(); clearToken(); showLock("unlock"); setMsg("다시 로그인해 주세요.", false);
+    } else {
+      $("#sheetMsg").textContent = r && r.error === "cooldown" ? "입력이 잠시 잠겼습니다. 잠시 뒤 다시 시도해 주세요." : "현재 PIN이 맞지 않습니다.";
+    }
+  } catch(e){
+    $("#sheetMsg").textContent = "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+  } finally { btn.disabled = false; }
+};
+
 /* ---------- boot ---------- */
 $("#refreshBtn").onclick = () => { clearTimeout(TIMER); load(true); };
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden){ clearTimeout(TIMER); load(false); }
+  if (!document.hidden && TOKEN){ clearTimeout(TIMER); load(false); }
 });
-render();
-load(false);
+
+(async function boot(){
+  drawDots();
+  if (!API_URL){ $("#lockSub").textContent = "API 주소가 설정되지 않았습니다"; return; }
+  let info = null;
+  try { info = await api({action:"auth"}); } catch(e) { info = null; }
+  if (info && info.ok && info.pin_set === false){ setLockMode("setup"); }
+  else if (info && info.ok && info.locked_until){
+    setMsg("입력이 잠시 잠겼습니다. 잠시 뒤 다시 시도해 주세요.", false);
+    setLockMode("unlock");
+  } else {
+    setLockMode("unlock");
+  }
+  if (TOKEN){
+    try {
+      const d = await api({action:"status", token:TOKEN});
+      if (d && d.ok){ $("#lockScreen").classList.add("hidden"); $("#app").classList.remove("hidden"); DATA = d; renderData();
+        $("#updated").textContent = "업데이트 " + timeStr(d.generated_at) + " · 30초마다 자동";
+        clearTimeout(TIMER); TIMER = setTimeout(() => load(false), 30000); return; }
+      clearToken();
+    } catch(e){ /* 세션 유지 시도 실패 → 잠금 화면 유지 */ }
+  }
+})();
 </script>
 </body>
 </html>
